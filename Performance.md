@@ -9,6 +9,12 @@ Tested on 12340's Achievement.dbc
 |          True |        False | 6.582 ms | 0.5579 ms | 1.6449 ms | 0.1645 ms | 6.835 ms | 3.973 ms | 9.745 ms |
 |          True |         True | 7.996 ms | 0.1260 ms | 0.1179 ms | 0.0304 ms | 7.956 ms | 7.843 ms | 8.247 ms |
 
-#Load times
+## Timing samples
 
-![Load time for Item-sparse.db2 (WDB2)](https://i.imgur.com/x13ULQH.png)
+### SpellEffect.db2
+
+✔️ WDC1
+
+ℹ️ Entry count: 269,548
+
+![Load time for SpellEffect.db2 (WDC1)](https://i.imgur.com/xkXMVHa.png)
