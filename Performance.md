@@ -11,10 +11,6 @@ Tested on 12340's Achievement.dbc
 
 ## Timing samples
 
-### SpellEffect.db2
-
-✔️ WDC1
-
-ℹ️ Entry count: 269,548
+### SpellEffect.db2 (WDC1, 269,548 entries)
 
 ![Load time for SpellEffect.db2 (WDC1)](https://i.imgur.com/xkXMVHa.png)
