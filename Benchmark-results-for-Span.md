@@ -1,5 +1,10 @@
 All these tests ran on .NET Core 2.1.0 (RyuJIT x64, CoreCLR 4.6.26515.07)
 
+## Take aways
+
+- FastStructure aint so fast now.
+- ASM produced by the JIT when dealing with Span<T> is however very bloated (at least locally)
+
 ### `Span<T>` VS `ReadOnlySpan<T>`
 
 |       Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
@@ -36,6 +41,15 @@ fixed (byte* buffer = _largeData)
 ```
 
 Smaller sizes don't cause issues.
+
+### `stackalloc T[]` VS `new T[]`
+
+Allocation of 20 bytes - optimization avoided by `return MemoryMarshal.Read<int>(smallData);`.
+
+|       Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
+|------------- |---------:|----------:|----------:|-------:|---------:|
+|   stackalloc | 1.767 ns | 0.0338 ns | 0.0300 ns |   1.00 |     0.00 |
+| 'new byte[]' | 3.808 ns | 0.1120 ns | 0.0935 ns |   2.16 |     0.06 |
 
 ### Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>` with `stackalloc`.
 
