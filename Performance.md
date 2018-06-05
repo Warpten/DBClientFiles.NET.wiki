@@ -11,6 +11,8 @@ Tested on 12340's Achievement.dbc
 
 ## Timing samples
 
+ℹ️ `c6a048934f11df2cffd03e65a2e7f3ae1c0cafa4`
+
 ### SpellEffect.db2 (WDC1, 269,548 entries)
 
 ![Load time for SpellEffect.db2 (WDC1)](https://i.imgur.com/xkXMVHa.png)
