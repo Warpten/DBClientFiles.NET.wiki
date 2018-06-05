@@ -1,5 +1,21 @@
 All these tests ran on .NET Core 2.1.0 (RyuJIT x64, CoreCLR 4.6.26151.07)
 
+### `Span<T>` VS `ReadOnlySpan<T>`
+
+|       Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
+|------------- |---------:|----------:|----------:|-------:|---------:|
+| ReadOnlySpan | 1.728 ns | 0.0507 ns | 0.0423 ns |   1.00 |     0.00 |
+|         Span | 1.836 ns | 0.0705 ns | 0.1235 ns |   1.06 |     0.07 |
+
+```cs
+ReadOnlySpan<byte> smallData = stackalloc byte[20];
+return MemoryMarshal.Read<int>(smallData);
+```
+
+```cs
+Span<byte> smallData = stackalloc byte[20];
+return MemoryMarshal.Read<int>(smallData);
+```
 ### Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>`.
 
 |        Method |      Mean |     Error |    StdDev | Scaled | ScaledSD |
