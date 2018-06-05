@@ -1,4 +1,4 @@
-All these tests ran on .NET Core 2.1.0 (RyuJIT x64, CoreCLR 4.6.26151.07)
+All these tests ran on .NET Core 2.1.0 (RyuJIT x64, CoreCLR 4.6.26515.07)
 
 ### `Span<T>` VS `ReadOnlySpan<T>`
 
