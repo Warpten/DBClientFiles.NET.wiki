@@ -5,7 +5,7 @@ All these tests ran on .NET Core 2.1.0 (RyuJIT x64, CoreCLR 4.6.26515.07)
 - FastStructure aint so fast now.
 - ASM produced by the JIT when dealing with Span<T> is however very bloated (at least locally)
 
-### `Span<T>` VS `ReadOnlySpan<T>`
+## `Span<T>` VS `ReadOnlySpan<T>`
 
 |       Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
 |------------- |---------:|----------:|----------:|-------:|---------:|
@@ -21,7 +21,7 @@ return MemoryMarshal.Read<int>(smallData);
 Span<byte> smallData = stackalloc byte[20];
 return MemoryMarshal.Read<int>(smallData);
 ```
-### Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>`.
+## Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>`.
 
 |        Method |      Mean |     Error |    StdDev | Scaled | ScaledSD |
 |-------------- |----------:|----------:|----------:|-------:|---------:|
@@ -42,7 +42,7 @@ fixed (byte* buffer = _largeData)
 
 Smaller sizes don't cause issues.
 
-### `stackalloc T[]` VS `new T[]`
+## `stackalloc T[]` VS `new T[]`
 
 Allocation of 20 bytes - optimization avoided by `return MemoryMarshal.Read<int>(smallData);`.
 
@@ -51,7 +51,7 @@ Allocation of 20 bytes - optimization avoided by `return MemoryMarshal.Read<int>
 |   stackalloc | 1.767 ns | 0.0338 ns | 0.0300 ns |   1.00 |     0.00 |
 | 'new byte[]' | 3.808 ns | 0.1120 ns | 0.0935 ns |   2.16 |     0.06 |
 
-### Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>` with `stackalloc`.
+## Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>` with `stackalloc`.
 
 |        Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
 |-------------- |---------:|----------:|----------:|-------:|---------:|
@@ -68,7 +68,7 @@ var storage = stackalloc byte[20];
 return FastStructure.PtrToStructure<int>(new IntPtr(storage));
 ```
 
-### `MemoryMarshal.Read<T>(...)` VS `MemoryMarshal.Cast<byte, T>(..)[0]` VS `BinaryPrimitives`
+## `MemoryMarshal.Read<T>(...)` VS `MemoryMarshal.Cast<byte, T>(..)[0]` VS `BinaryPrimitives`
 
 |                            Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
 |---------------------------------- |---------:|----------:|----------:|-------:|---------:|
@@ -92,7 +92,7 @@ ReadOnlySpan<byte> storage = stackalloc byte[20];
 return BinaryPrimitives.ReadInt32LittleEndian(storage);
 ```
 
-### Impact of `Span<T>.Slice(int offset, int length)`
+## Impact of `Span<T>.Slice(int offset, int length)`
 
 |     Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
 |----------- |---------:|----------:|----------:|-------:|---------:|
