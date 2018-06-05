@@ -1,0 +1,63 @@
+All these tests ran on .NET Core 2.1.0 (RyuJIT x64, CoreCLR 4.6.26151.07)
+
+### Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>`.
+
+|        Method |      Mean |     Error |    StdDev | Scaled | ScaledSD |
+|-------------- |----------:|----------:|----------:|-------:|---------:|
+|          Span | 0.3417 ns | 0.0410 ns | 0.0740 ns |   1.00 |     0.00 |
+| FastStructure | 6.7561 ns | 0.1227 ns | 0.1088 ns |  20.58 |     3.87 |
+
+Where `_largeData.Length = 125000`.
+
+```cs
+Span<byte> smallData = _largeData;
+return MemoryMarshal.Read<int>(smallData);
+```
+
+```cs
+fixed (byte* buffer = _largeData)
+    return FastStructure.PtrToStructure<int>(new IntPtr(buffer));
+```
+
+Smaller sizes don't cause issues.
+
+### Comparison of `Span<byte>` and `FastStructure.PtrToStructure<T>` with `stackalloc`.
+
+|        Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
+|-------------- |---------:|----------:|----------:|-------:|---------:|
+|          Span | 1.856 ns | 0.0602 ns | 0.0563 ns |   1.00 |     0.00 |
+| FastStructure | 6.603 ns | 0.1597 ns | 0.1962 ns |   3.56 |     0.15 |
+
+```cs
+Span<byte> smallData = stackalloc byte[20];
+return MemoryMarshal.Read<int>(smallData);
+```
+
+```cs
+var storage = stackalloc byte[20];
+return FastStructure.PtrToStructure<int>(new IntPtr(storage));
+```
+
+### `MemoryMarshal.Read<T>(...)` VS `MemoryMarshal.Cast<byte, T>(..)[0]` VS `BinaryPrimitives`
+
+|                            Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
+|---------------------------------- |---------:|----------:|----------:|-------:|---------:|
+|                MemoryMarshal.Read | 1.708 ns | 0.0576 ns | 0.0510 ns |   1.00 |     0.00 |
+|                MemoryMarshal.Cast | 1.917 ns | 0.0719 ns | 0.1201 ns |   1.12 |     0.08 |
+| 'BinaryPrimitives.ReadInt32 (LE)' | 1.866 ns | 0.0687 ns | 0.0791 ns |   1.09 |     0.06 |
+
+```cs
+Span<byte> smallData = stackalloc byte[20];
+return MemoryMarshal.Read<int>(smallData);
+```
+
+```cs
+ReadOnlySpan<byte> storage = stackalloc byte[20];
+var asT = MemoryMarshal.Cast<byte, int>(storage);
+return asT[0];
+```
+
+```cs
+ReadOnlySpan<byte> storage = stackalloc byte[20];
+return BinaryPrimitives.ReadInt32LittleEndian(storage);
+```
