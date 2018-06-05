@@ -77,3 +77,20 @@ return asT[0];
 ReadOnlySpan<byte> storage = stackalloc byte[20];
 return BinaryPrimitives.ReadInt32LittleEndian(storage);
 ```
+
+### Impact of `Span<T>.Slice(int offset, int length)`
+
+|     Method |     Mean |     Error |    StdDev | Scaled | ScaledSD |
+|----------- |---------:|----------:|----------:|-------:|---------:|
+|       Span | 1.786 ns | 0.0493 ns | 0.0437 ns |   1.00 |     0.00 |
+| Span.Slice | 1.884 ns | 0.0704 ns | 0.0838 ns |   1.06 |     0.05 |
+
+```cs
+Span<byte> smallData = stackalloc byte[20];
+return MemoryMarshal.Read<int>(smallData);
+```
+
+```cs
+Span<byte> smallData = stackalloc byte[20];
+return MemoryMarshal.Read<int>(smallData.Slice(4, 4));
+```
