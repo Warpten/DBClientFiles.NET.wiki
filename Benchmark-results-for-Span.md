@@ -108,3 +108,38 @@ return MemoryMarshal.Read<int>(smallData);
 Span<byte> smallData = stackalloc byte[20];
 return MemoryMarshal.Read<int>(smallData.Slice(4, 4));
 ```
+
+
+### `Span<T>` VS cpp-lookalike unions
+
+Given
+```cs
+[StructLayout(LayoutKind.Explicit)]
+unsafe struct _union
+{
+    [FieldOffset(0)] public int i;
+    [FieldOffset(0)] public float f;
+    [FieldOffset(0)] public fixed byte b[4];
+    [FieldOffset(0)] public uint u;
+}
+```
+
+```cs
+[Benchmark(Description = "stackalloc", Baseline = true)]
+public int span()
+{
+    var asSpan = b.AsSpan();
+    return MemoryMarshal.Read<int>(asSpan);
+}
+
+[Benchmark(Description = "union")]
+public int union__()
+{
+    return u.i;
+}
+```
+
+|     Method |      Mean |     Error |    StdDev | Scaled | ScaledSD |
+|----------- |----------:|----------:|----------:|-------:|---------:|
+| stackalloc | 0.9523 ns | 0.0619 ns | 0.1767 ns |  1.000 |     0.00 |
+|      union | 0.0067 ns | 0.0101 ns | 0.0233 ns |  0.007 |     0.03 |
