@@ -1,3 +1,5 @@
+Times include the time it takes to open a file stream
+
 ## Achievement
 
 ```
